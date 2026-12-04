@@ -48,13 +48,36 @@ const CONVERSION: Record<string, string> = {
   whatsapp_click: `${ADS_ID}/kPC0CPbO6MQdEJK0s4NF`,
 };
 
+/** Píxel de ChatGPT Ads (fuente "GB Ventures - todas las webs"); encola hasta que carga el SDK. */
+const OAIQ_PIXEL = "7GXeeTcoAqiEhWnNfwZBLR";
+function oaiq(): G {
+  const w = window as unknown as { oaiq?: G & { q?: unknown[] } };
+  if (!w.oaiq) {
+    const q = function () { q.q!.push(arguments); } as G & { q?: unknown[] }; // eslint-disable-line prefer-rest-params
+    q.q = [];
+    w.oaiq = q;
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://bzrcdn.openai.com/sdk/oaiq.min.js";
+    document.head.appendChild(s);
+    q("init", { pixelId: OAIQ_PIXEL });
+  }
+  return w.oaiq;
+}
+const OAIQ: Record<string, unknown[]> = {
+  generate_lead: ["lead_created", { type: "customer_action" }],
+  whatsapp_click: ["custom", { type: "custom" }, { custom_event_name: "whatsapp_click" }],
+};
+
 export function configurarAds() {
   gtag()("config", ADS_ID);
+  oaiq();
 }
 
-/** Evento de GA4 y, si corresponde, conversión de Google Ads. */
+/** Evento de GA4 y, si corresponde, conversión de Google Ads y de ChatGPT Ads. */
 export function evento(nombre: string, params: Record<string, unknown> = {}) {
   const g = gtag();
   g("event", nombre, params);
   if (CONVERSION[nombre]) g("event", "conversion", { send_to: CONVERSION[nombre], value: 1, currency: "EUR" });
+  if (OAIQ[nombre]) oaiq()("measure", ...OAIQ[nombre]);
 }
