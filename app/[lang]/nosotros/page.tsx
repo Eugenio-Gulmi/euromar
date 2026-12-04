@@ -130,7 +130,7 @@ export default async function NosotrosPage({
         <div className="relative max-w-6xl mx-auto px-4">
           <p className="text-gold-light text-sm font-semibold uppercase tracking-widest mb-3">
             1975 →{" "}
-            {lang === "es" || lang === "pt" ? (lang === "pt" ? "hoje" : "hoy") : lang === "zh" ? "至今" : lang === "ar" ? "اليوم" : "today"}
+            {lang === "es" || lang === "pt" ? (lang === "pt" ? "hoje" : "hoy") : lang === "zh" ? "至今" : lang === "ar" ? "اليوم" : lang === "it" ? "oggi" : lang === "ru" ? "сегодня" : "today"}
           </p>
           <h1 className="text-4xl md:text-5xl font-bold mb-3">{t.about.title}</h1>
           <p className="text-slate-300 max-w-xl">{t.about.subtitle}</p>
@@ -149,7 +149,7 @@ export default async function NosotrosPage({
       <section className="py-16 bg-slate-50">
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-2xl font-bold text-navy-900 mb-10 text-center">
-            {lk === "es" ? "Nuestro Equipo" : lk === "zh" ? "我们的团队" : "Our Team"}
+            {lk === "es" ? "Nuestro Equipo" : lk === "zh" ? "我们的团队" : lang === "it" ? "Il Nostro Team" : lang === "ru" ? "Наша команда" : "Our Team"}
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {team.map((member) => (

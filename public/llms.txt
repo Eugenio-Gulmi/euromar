@@ -35,4 +35,4 @@ Comercialización, selección de planta y producción, control de calidad en pla
 - [Servicios](https://euromar.com.ar/es/servicios): qué gestionamos en la exportación
 - [Nosotros](https://euromar.com.ar/es/nosotros): historia y socios
 - [Contacto](https://euromar.com.ar/es/contacto): pedidos de cotización
-- [English](https://euromar.com.ar/en) · [中文](https://euromar.com.ar/zh) · [Português](https://euromar.com.ar/pt)
+- Idiomas del sitio: [Español](https://euromar.com.ar/es) · [English](https://euromar.com.ar/en) · [Português](https://euromar.com.ar/pt) · [Français](https://euromar.com.ar/fr) · [Italiano](https://euromar.com.ar/it) · [Nederlands](https://euromar.com.ar/nl) · [Русский](https://euromar.com.ar/ru) · [العربية](https://euromar.com.ar/ar) · [中文](https://euromar.com.ar/zh)

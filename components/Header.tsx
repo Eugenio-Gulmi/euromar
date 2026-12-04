@@ -10,9 +10,11 @@ const LANGS = [
   { code: "en", label: "English",    flag: "🇬🇧" },
   { code: "pt", label: "Português",  flag: "🇧🇷" },
   { code: "fr", label: "Français",   flag: "🇫🇷" },
+  { code: "it", label: "Italiano",   flag: "🇮🇹" },
   { code: "nl", label: "Nederlands", flag: "🇳🇱" },
   { code: "ar", label: "العربية",    flag: "🇦🇪" },
   { code: "zh", label: "中文",        flag: "🇨🇳" },
+  { code: "ru", label: "Русский",    flag: "🇷🇺" },
 ];
 
 type Nav = {

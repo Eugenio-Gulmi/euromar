@@ -15,7 +15,7 @@ const categoryPhotos = [
 ];
 
 type LangKey = "es" | "en" | "zh";
-type SiteLang = LangKey | "fr" | "nl" | "ar" | "pt";
+type SiteLang = LangKey | "fr" | "nl" | "ar" | "pt" | "it" | "ru";
 
 const speciesGroups: {
   category: Record<SiteLang, string>;
@@ -34,7 +34,7 @@ const speciesGroups: {
   }[];
 }[] = [
   {
-    category: { es: "Pescados Blancos", en: "White Fish", zh: "白鱼类", fr: "Poissons Blancs", nl: "Witte Vis", ar: "الأسماك البيضاء", pt: "Peixes Brancos" },
+    category: { es: "Pescados Blancos", en: "White Fish", zh: "白鱼类", fr: "Poissons Blancs", nl: "Witte Vis", ar: "الأسماك البيضاء", pt: "Peixes Brancos", it: "Pesce Bianco", ru: "Белая рыба" },
     icon: Fish,
     color: "bg-navy-900",
     species: [
@@ -162,7 +162,7 @@ const speciesGroups: {
     ],
   },
   {
-    category: { es: "Mariscos, Crustáceos y Moluscos", en: "Shellfish, Crustaceans & Mollusks", zh: "贝类、甲壳类与软体类", fr: "Fruits de Mer, Crustacés et Mollusques", nl: "Zeevruchten, Schaaldieren en Weekdieren", ar: "المأكولات البحرية والقشريات والرخويات", pt: "Frutos do Mar, Crustáceos e Moluscos" },
+    category: { es: "Mariscos, Crustáceos y Moluscos", en: "Shellfish, Crustaceans & Mollusks", zh: "贝类、甲壳类与软体类", fr: "Fruits de Mer, Crustacés et Mollusques", nl: "Zeevruchten, Schaaldieren en Weekdieren", ar: "المأكولات البحرية والقشريات والرخويات", pt: "Frutos do Mar, Crustáceos e Moluscos", it: "Frutti di Mare, Crostacei e Molluschi", ru: "Морепродукты, ракообразные и моллюски" },
     icon: Shell,
     color: "bg-teal-700",
     species: [
@@ -191,7 +191,7 @@ const speciesGroups: {
     ],
   },
   {
-    category: { es: "Especies Premium", en: "Premium Species", zh: "优质鱼类", fr: "Espèces Premium", nl: "Premium Soorten", ar: "الأنواع المميزة", pt: "Espécies Premium" },
+    category: { es: "Especies Premium", en: "Premium Species", zh: "优质鱼类", fr: "Espèces Premium", nl: "Premium Soorten", ar: "الأنواع المميزة", pt: "Espécies Premium", it: "Specie Premium", ru: "Премиальные виды" },
     icon: Anchor,
     color: "bg-navy-700",
     species: [
@@ -253,7 +253,7 @@ const speciesGroups: {
     ],
   },
   {
-    category: { es: "Productos Apanados", en: "Breaded Products", zh: "裹粉制品", fr: "Produits Panés", nl: "Gepaneerde Producten", ar: "المنتجات المغطاة", pt: "Produtos Empanados" },
+    category: { es: "Productos Apanados", en: "Breaded Products", zh: "裹粉制品", fr: "Produits Panés", nl: "Gepaneerde Producten", ar: "المنتجات المغطاة", pt: "Produtos Empanados", it: "Prodotti Impanati", ru: "Панированная продукция" },
     icon: UtensilsCrossed,
     color: "bg-amber-700",
     species: [
@@ -307,15 +307,15 @@ const speciesGroups: {
 
 const captureLabel: Record<SiteLang, string> = {
   es: "Zona de captura", en: "Capture zone", zh: "捕获区域",
-  fr: "Zone de capture", nl: "Vangstgebied", ar: "منطقة الصيد", pt: "Zona de captura",
+  fr: "Zone de capture", nl: "Vangstgebied", ar: "منطقة الصيد", pt: "Zona de captura", it: "Zona di cattura", ru: "Район вылова",
 };
 const seasonLabel: Record<SiteLang, string> = {
   es: "Temporada", en: "Season", zh: "季节",
-  fr: "Saison", nl: "Seizoen", ar: "الموسم", pt: "Temporada",
+  fr: "Saison", nl: "Seizoen", ar: "الموسم", pt: "Temporada", it: "Stagione", ru: "Сезон",
 };
 const methodLabel: Record<SiteLang, string> = {
   es: "Método", en: "Method", zh: "方法",
-  fr: "Méthode", nl: "Methode", ar: "الطريقة", pt: "Método",
+  fr: "Méthode", nl: "Methode", ar: "الطريقة", pt: "Método", it: "Metodo", ru: "Способ лова",
 };
 const catalogTitle: Record<SiteLang, string> = {
   es: "Catálogo Completo de Especies",
@@ -325,6 +325,8 @@ const catalogTitle: Record<SiteLang, string> = {
   nl: "Volledig Soortenboekje",
   ar: "كتالوج الأنواع الكامل",
   pt: "Catálogo Completo de Espécies",
+  it: "Catalogo Completo delle Specie",
+  ru: "Полный каталог видов",
 };
 const catalogSub: Record<SiteLang, string> = {
   es: "Trabajamos con más de 15 especies del Atlántico Sur y el Pacífico. Todos los productos se adaptan a las especificaciones del cliente.",
@@ -334,6 +336,8 @@ const catalogSub: Record<SiteLang, string> = {
   nl: "We werken met meer dan 15 soorten uit de Zuidelijke Atlantische Oceaan en de Stille Oceaan. Alle producten worden aangepast aan klantenspecificaties.",
   ar: "نعمل مع أكثر من 15 نوعًا من جنوب الأطلسي والمحيط الهادئ. تُكيَّف جميع المنتجات وفق مواصفات العميل.",
   pt: "Trabalhamos com mais de 15 espécies do Atlântico Sul e do Pacífico. Todos os produtos são adaptados às especificações do cliente.",
+  it: "Lavoriamo con oltre 15 specie dell'Atlantico meridionale e del Pacifico. Tutti i prodotti si adattano alle specifiche del cliente.",
+  ru: "Мы работаем более чем с 15 видами Южной Атлантики и Тихого океана. Вся продукция адаптируется под спецификации клиента.",
 };
 const noteText: Record<SiteLang, string> = {
   es: "* Las formas de packaging no son excluyentes. Todo producto puede adaptarse a las necesidades del cliente en cuanto a presentación, calibre y certificaciones.",
@@ -343,6 +347,8 @@ const noteText: Record<SiteLang, string> = {
   nl: "* Verpakkingsformaten zijn niet exclusief. Elk product kan worden aangepast aan de behoeften van de klant wat betreft presentatie, maat en certificeringen.",
   ar: "* أشكال التغليف غير حصرية. يمكن تكييف كل منتج وفق احتياجات العميل من حيث العرض والحجم والشهادات.",
   pt: "* Os formatos de embalagem não são exclusivos. Todo produto pode ser adaptado às necessidades do cliente em termos de apresentação, tamanho e certificações.",
+  it: "* I formati di confezionamento non sono esclusivi. Ogni prodotto può essere adattato alle esigenze del cliente per presentazione, calibro e certificazioni.",
+  ru: "* Форматы упаковки не являются исключительными. Любой продукт может быть адаптирован под требования клиента по виду разделки, калибру и сертификации.",
 };
 
 export async function generateMetadata({

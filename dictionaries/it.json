@@ -1,0 +1,67 @@
+{
+  "nav": { "home": "Home", "products": "Prodotti", "services": "Servizi", "about": "Chi siamo", "contact": "Contatti" },
+  "hero": {
+    "headline": "Commercio internazionale di prodotti ittici",
+    "sub": "Dal 1975 colleghiamo i migliori prodotti ittici argentini con i mercati di tutto il mondo.",
+    "cta_products": "I nostri prodotti",
+    "cta_contact": "Contattaci",
+    "badge": "Mar del Plata, Argentina · Dal 1975"
+  },
+  "stats": { "years": "anni di esperienza", "continents": "continenti", "services": "servizi", "partners": "partner globali" },
+  "products": {
+    "title": "I nostri prodotti",
+    "subtitle": "Selezioniamo i migliori prodotti ittici argentini per i mercati internazionali",
+    "cta": "Vedi tutti i prodotti",
+    "items": [
+      { "name": "Pesce", "desc": "Nasello, corvina, abadejo e altre specie dell'Atlantico meridionale in diverse presentazioni e calibri.", "detail": "Intero, filettato, surgelato IQF o in blocco" },
+      { "name": "Frutti di mare, crostacei e molluschi", "desc": "Gamberi, cozze, totani e altre specie premium per mercati esigenti.", "detail": "Freschi, surgelati, crudi o cotti" },
+      { "name": "Farina e olio di pesce", "desc": "Sottoprodotti ad alto contenuto proteico per l'acquacoltura e l'industria dei mangimi.", "detail": "Alto contenuto proteico, bassa umidità" },
+      { "name": "Prodotti impanati", "desc": "Prodotti ittici impanati pronti da cuocere, conformi agli standard di qualità internazionali.", "detail": "Ordini su misura e specifiche del cliente" }
+    ]
+  },
+  "services": {
+    "title": "I nostri servizi",
+    "subtitle": "Gestiamo ogni fase della catena di esportazione, così potete concentrarvi sulla crescita del vostro business",
+    "items": [
+      { "name": "Prenotazioni marittime", "desc": "Gestione e coordinamento degli spazi di carico con le compagnie di navigazione internazionali." },
+      { "name": "Pratiche doganali", "desc": "Gestione completa della documentazione doganale di esportazione." },
+      { "name": "Controllo qualità", "desc": "Ispezione e certificazione del prodotto in stabilimento e durante il carico." },
+      { "name": "Commercializzazione", "desc": "Posizionamento e vendita dei prodotti sui mercati internazionali." },
+      { "name": "Logistica", "desc": "Coordinamento completo del trasporto refrigerato dallo stabilimento al porto di destinazione." },
+      { "name": "Selezione della linea produttiva", "desc": "Individuazione della linea di produzione più adatta alle esigenze di ogni cliente." },
+      { "name": "Design del packaging", "desc": "Creazione e adattamento dell'imballaggio ai requisiti del mercato di destinazione." },
+      { "name": "Ricerche di mercato", "desc": "Analisi di tendenze, prezzi e domanda nei mercati di destinazione." },
+      { "name": "Celle frigorifere", "desc": "Gestione delle prenotazioni e della logistica delle celle frigorifere." }
+    ]
+  },
+  "about": {
+    "title": "Chi siamo",
+    "subtitle": "Oltre 45 anni a collegare i prodotti ittici argentini con il mondo",
+    "body": "Siamo un'azienda con oltre 45 anni di esperienza nel settore della pesca argentina, con sede a Mar del Plata, il principale porto peschereccio del paese. Dal 1975 ci dedichiamo alla commercializzazione e all'esportazione di pesce, frutti di mare e sottoprodotti ittici verso i mercati internazionali.",
+    "body2": "Rappresentiamo in esclusiva Interocean Brokerage LLC nel mercato degli Stati Uniti, gestendo gli acquisti da Argentina, Cile, Uruguay, Ecuador, Brasile e Perù. Collaboriamo con Sudamgel S.A.R.L (Francia) per il mercato europeo e con Ayamo Global Foods per la commercializzazione in Brasile.",
+    "partners_title": "Partner strategici",
+    "values_title": "Perché sceglierci",
+    "values": [
+      { "title": "Esperienza", "desc": "45 anni nel settore della pesca argentina ci danno una conoscenza unica del comparto." },
+      { "title": "Rete globale", "desc": "Presenza negli Stati Uniti, in Europa e in Brasile tramite i nostri partner strategici." },
+      { "title": "Qualità", "desc": "Controllo qualità in ogni fase, dallo stabilimento al porto di destinazione." },
+      { "title": "Servizio completo", "desc": "Gestiamo l'intera catena: acquisto, logistica, dogana, documentazione e consegna." }
+    ]
+  },
+  "contact": {
+    "title": "Contatti",
+    "subtitle": "Siamo a Mar del Plata, Argentina, il principale porto peschereccio del paese",
+    "form_name": "Nome",
+    "form_email": "Email",
+    "form_message": "Messaggio",
+    "form_submit": "Invia messaggio",
+    "form_sending": "Invio in corso...",
+    "form_success": "Messaggio inviato! Vi risponderemo al più presto.",
+    "form_error": "Errore nell'invio. Riprovate.",
+    "direct_title": "Contatto diretto",
+    "location_title": "Sede",
+    "form_title": "Scriveteci"
+  },
+  "footer": { "rights": "Tutti i diritti riservati.", "location": "Mar del Plata, Argentina" },
+  "whatsapp_label": "WhatsApp"
+}
