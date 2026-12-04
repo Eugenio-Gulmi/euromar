@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import { getDictionary, isValidLang, type Lang } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/seo";
+import ContactForm from "@/components/ContactForm";
 
 const CDN = "";
 
@@ -65,19 +66,10 @@ export default async function ContactoPage({
 
       <section className="py-16 bg-slate-50">
         <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Google Form embed */}
-          <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100">
-            <iframe
-              src="https://docs.google.com/forms/d/e/1FAIpQLSfU2rwS0KxiEBVa6AEqKbFHd7jla0n0Z6874cYsocp_CebyGQ/viewform?embedded=true"
-              width="100%"
-              height="620"
-              frameBorder="0"
-              marginHeight={0}
-              marginWidth={0}
-              title={t.contact.form_title}
-            >
-              Loading…
-            </iframe>
+          {/* Formulario propio: envía al Google Form "Euromar" con el origen de la visita */}
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8">
+            <h2 className="text-xl font-bold text-navy-900 mb-5">{t.contact.form_title}</h2>
+            <ContactForm strings={t.contact} />
           </div>
 
           {/* Info */}

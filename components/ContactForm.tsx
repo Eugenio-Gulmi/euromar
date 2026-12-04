@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { Send, CheckCircle, AlertCircle } from "lucide-react";
+import { origen, evento } from "@/lib/origen";
+
+const GFORM = "https://docs.google.com/forms/d/e/1FAIpQLSfU2rwS0KxiEBVa6AEqKbFHd7jla0n0Z6874cYsocp_CebyGQ/formResponse";
 
 type Strings = {
   form_name: string;
@@ -21,17 +24,19 @@ export default function ContactForm({ strings }: { strings: Strings }) {
     e.preventDefault();
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      if (res.ok) {
-        setStatus("success");
-        setForm({ name: "", email: "", message: "" });
-      } else {
-        setStatus("error");
-      }
+      // Las respuestas van al Google Form "Euromar" (Drive de Eugenio), igual que antes con el iframe.
+      const o = origen();
+      const t = (x: ReturnType<typeof origen>["primer"]) =>
+        x ? [x.fuente, x.campaña, x.término && `"${x.término}"`, x.gclid && "gclid", x.referrer, x.landing].filter(Boolean).join(" · ") : "-";
+      const fd = new FormData();
+      fd.append("entry.584675570", form.name);
+      fd.append("entry.1275762920", form.email);
+      fd.append("entry.1074231515",
+        `${form.message}\n\n---\nOrigen (primer contacto): ${t(o.primer)}\nOrigen (último contacto): ${t(o.ultimo)}\nEnviado desde: ${o.pagina}`);
+      await fetch(GFORM, { method: "POST", mode: "no-cors", body: fd });
+      setStatus("success");
+      evento("generate_lead", { form: "contacto", pagina: location.pathname, fuente: o.ultimo?.fuente || "directo" });
+      setForm({ name: "", email: "", message: "" });
     } catch {
       setStatus("error");
     }
