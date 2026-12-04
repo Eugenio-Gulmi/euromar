@@ -31,7 +31,30 @@ export function origen() {
 }
 
 type G = (...a: unknown[]) => void;
+/** gtag estándar; si el script de Analytics todavía no cargó, encola en dataLayer igual que él. */
+function gtag(): G {
+  const w = window as unknown as { gtag?: G; dataLayer?: unknown[] };
+  if (!w.gtag) {
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function () { w.dataLayer!.push(arguments); }; // eslint-disable-line prefer-rest-params
+  }
+  return w.gtag;
+}
+
+/** Cuenta de Google Ads GB Ventures (382-993-1395) y sus conversiones de Euromar. */
+export const ADS_ID = "AW-18529180178";
+const CONVERSION: Record<string, string> = {
+  generate_lead: `${ADS_ID}/bQv9CN3H6MQdEJK0s4NF`,
+  whatsapp_click: `${ADS_ID}/kPC0CPbO6MQdEJK0s4NF`,
+};
+
+export function configurarAds() {
+  gtag()("config", ADS_ID);
+}
+
+/** Evento de GA4 y, si corresponde, conversión de Google Ads. */
 export function evento(nombre: string, params: Record<string, unknown> = {}) {
-  const g = (window as unknown as { gtag?: G }).gtag;
-  if (g) g("event", nombre, params);
+  const g = gtag();
+  g("event", nombre, params);
+  if (CONVERSION[nombre]) g("event", "conversion", { send_to: CONVERSION[nombre], value: 1, currency: "EUR" });
 }
