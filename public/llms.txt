@@ -29,6 +29,9 @@ Comercialización, selección de planta y producción, control de calidad en pla
 
 ## Páginas
 - [Productos](https://euromar.com.ar/es/productos): especies y presentaciones
+- [Argentine red shrimp / langostino (Pleoticus muelleri)](https://euromar.com.ar/en/productos/argentine-red-shrimp): ficha de compra, calibres, presentaciones, FAQ
+- [Illex squid / calamar (Illex argentinus)](https://euromar.com.ar/en/productos/illex-squid): ficha de compra
+- [Argentine hake / merluza (Merluccius hubbsi)](https://euromar.com.ar/en/productos/argentine-hake): ficha de compra
 - [Servicios](https://euromar.com.ar/es/servicios): qué gestionamos en la exportación
 - [Nosotros](https://euromar.com.ar/es/nosotros): historia y socios
 - [Contacto](https://euromar.com.ar/es/contacto): pedidos de cotización

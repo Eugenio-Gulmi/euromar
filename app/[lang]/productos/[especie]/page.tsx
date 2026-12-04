@@ -1,0 +1,121 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { isValidLang, LANGS } from "@/lib/i18n";
+import { alternatesFor, SITE_URL } from "@/lib/seo";
+import { FICHAS, ficha, fichaLang } from "@/lib/especies";
+
+type Params = Promise<{ lang: string; especie: string }>;
+
+export function generateStaticParams() {
+  return LANGS.flatMap((lang) => FICHAS.map((f) => ({ lang, especie: f.slug })));
+}
+
+const L = {
+  title: { es: "proveedor y exportador", en: "supplier and exporter", pt: "fornecedor e exportador" },
+  formats: { es: "Presentaciones", en: "Presentations", pt: "Apresentações" },
+  formatsNote: {
+    es: "Se adapta a la especificación del cliente: calibre, empaque, glaseado y certificaciones.",
+    en: "Adapted to the buyer's specification: size, packing, glazing and certifications.",
+    pt: "Adaptado à especificação do cliente: calibre, embalagem, glaciamento e certificações.",
+  },
+  faq: { es: "Preguntas frecuentes", en: "Frequently asked questions", pt: "Perguntas frequentes" },
+  cta: { es: "Pedir cotización", en: "Request a quote", pt: "Pedir cotação" },
+};
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { lang, especie } = await params;
+  const f = ficha(especie);
+  if (!isValidLang(lang) || !f) return {};
+  const fl = fichaLang(lang);
+  const name = f.name[fl].charAt(0).toUpperCase() + f.name[fl].slice(1);
+  return {
+    title: `${name} (${f.scientific}) ${L.title[fl]} | Euromar`,
+    description: f.intro[fl].slice(0, 155),
+    alternates: alternatesFor(lang, `/productos/${f.slug}`),
+  };
+}
+
+export default async function FichaPage({ params }: { params: Params }) {
+  const { lang, especie } = await params;
+  const f = ficha(especie);
+  if (!isValidLang(lang) || !f) notFound();
+  const fl = fichaLang(lang);
+  const name = f.name[fl].charAt(0).toUpperCase() + f.name[fl].slice(1);
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: f.faq.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q[fl],
+        acceptedAnswer: { "@type": "Answer", text: a[fl] },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: `${name} (${f.scientific})`,
+      description: f.intro[fl],
+      image: `${SITE_URL}${f.photo}`,
+      countryOfOrigin: "AR",
+      brand: { "@id": `${SITE_URL}/#org` },
+      manufacturer: { "@id": `${SITE_URL}/#org` },
+    },
+  ];
+
+  return (
+    <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      <section className="relative bg-navy-900 text-white py-20 overflow-hidden">
+        <img src={f.photo} alt={`${name} — ${f.scientific}`} className="absolute inset-0 w-full h-full object-cover opacity-30" />
+        <div className="relative max-w-4xl mx-auto px-4">
+          <p className="text-gold-light text-sm italic mb-2">{f.scientific}</p>
+          <h1 className="text-3xl md:text-5xl font-bold mb-4">
+            {name}: {L.title[fl]}
+          </h1>
+          <p className="text-slate-200 max-w-2xl leading-relaxed">{f.intro[fl]}</p>
+        </div>
+      </section>
+
+      <section className="py-12 bg-slate-50">
+        <div className="max-w-4xl mx-auto px-4 grid gap-8 md:grid-cols-2">
+          <dl className="bg-white rounded-2xl border border-slate-100 p-6 space-y-3 text-sm">
+            {f.facts.map(({ label, value }) => (
+              <div key={label.en} className="flex flex-col sm:flex-row sm:gap-3">
+                <dt className="font-semibold text-navy-900 sm:w-36 shrink-0">{label[fl]}</dt>
+                <dd className="text-slate-600">{value[fl]}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-sm">
+            <h2 className="font-semibold text-navy-900 mb-3">{L.formats[fl]}</h2>
+            <p className="text-slate-600 leading-relaxed mb-3">{f.formats[fl]}</p>
+            <p className="text-slate-500 text-xs">{L.formatsNote[fl]}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12">
+        <div className="max-w-4xl mx-auto px-4">
+          <h2 className="text-2xl font-bold text-navy-900 mb-6">{L.faq[fl]}</h2>
+          <div className="space-y-4">
+            {f.faq.map(({ q, a }) => (
+              <details key={q.en} open className="bg-white rounded-xl border border-slate-100 p-5">
+                <summary className="font-semibold text-navy-900 cursor-pointer">{q[fl]}</summary>
+                <p className="text-slate-600 mt-3 leading-relaxed text-sm">{a[fl]}</p>
+              </details>
+            ))}
+          </div>
+          <a
+            href={`/${lang}/contacto`}
+            className="inline-flex items-center justify-center min-h-[44px] mt-8 px-6 rounded-xl bg-gold-light text-navy-900 font-semibold"
+          >
+            {L.cta[fl]}
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}

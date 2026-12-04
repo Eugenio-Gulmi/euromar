@@ -3,6 +3,7 @@ import { Fish, Waves, Droplets, UtensilsCrossed, MapPin, Calendar, Anchor, Shell
 import type { Metadata } from "next";
 import { getDictionary, isValidLang, type Lang } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/seo";
+import { FICHAS, fichaLang } from "@/lib/especies";
 
 const CDN = "";
 const icons = [Fish, Waves, Droplets, UtensilsCrossed];
@@ -377,6 +378,13 @@ export default async function ProductosPage({
         <div className="relative max-w-6xl mx-auto px-4">
           <h1 className="text-4xl md:text-5xl font-bold mb-3">{t.products.title}</h1>
           <p className="text-slate-300 max-w-xl">{t.products.subtitle}</p>
+          <div className="flex flex-wrap gap-2 mt-6">
+            {FICHAS.map((f) => (
+              <a key={f.slug} href={`/${lang}/productos/${f.slug}`} className="inline-flex items-center min-h-[44px] px-4 rounded-full border border-white/30 bg-white/10 text-sm hover:bg-white/20">
+                {f.name[fichaLang(lang)]} · <i className="ml-1">{f.scientific}</i>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
