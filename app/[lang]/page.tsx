@@ -1,16 +1,27 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Fish, Anchor, Globe, Shield } from "lucide-react";
+import type { Metadata } from "next";
 import { getDictionary, isValidLang, type Lang } from "@/lib/i18n";
-import linkedinPosts from "@/lib/linkedin-posts.json";
+import { alternatesFor } from "@/lib/seo";
 
 const CDN = "";
 const productImages = [
   `${CDN}/images/fish-merluza.jpg`,
-  `${CDN}/images/langostinos-inicio.jpg`,
+  `${CDN}/images/langostinos.avif`,
   `${CDN}/images/harina-pescado.jpg`,
   `${CDN}/images/apanados-bastones.jpg`,
 ];
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isValidLang(lang)) return {};
+  return { alternates: alternatesFor(lang, "") };
+}
 
 export default async function HomePage({
   params,
@@ -171,65 +182,6 @@ export default async function HomePage({
             >
               {t.nav.services} <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* LinkedIn: ferias y novedades */}
-      <section className="py-20 bg-slate-50">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-gold">LinkedIn</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-navy-900 mt-2">
-              {({ es: "Ferias y novedades", pt: "Feiras e novidades", zh: "展会与动态", ar: "المعارض والأخبار", fr: "Salons et actualités", nl: "Beurzen en nieuws" } as Record<string, string>)[lang] ?? "Trade shows & news"}
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {linkedinPosts.slice(0, 4).map((p) => (
-              <a
-                key={p.id}
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col bg-white border border-slate-200 rounded-xl overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all"
-              >
-                {p.image && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={p.image}
-                    alt={`${p.author} — ${p.event}`}
-                    loading="lazy"
-                    className="w-full aspect-[4/3] object-cover"
-                    style={{ objectPosition: p.imagePos ?? "center" }}
-                  />
-                )}
-                <div className="bg-navy-900 px-5 py-4">
-                  <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-gold">
-                    {new Date(p.date + "T12:00:00Z").toLocaleDateString(lang, { month: "long", year: "numeric" })}
-                  </span>
-                  <p className="text-white font-bold leading-snug mt-1">{p.event}</p>
-                </div>
-                <div className="flex flex-col flex-1 p-5">
-                  <p className="text-sm text-slate-600 leading-relaxed line-clamp-4" dir="auto">{p.text}</p>
-                  <div className="mt-auto pt-4 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-navy-900">{p.author}</span>
-                    <span className="inline-flex items-center gap-1 text-gold font-semibold group-hover:gap-2 transition-all">
-                      LinkedIn <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <a
-              href="https://www.linkedin.com/company/euromar-sa"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white font-semibold px-6 py-3 rounded-lg transition-all"
-            >
-              {({ es: "Seguinos en LinkedIn", pt: "Siga-nos no LinkedIn", zh: "在领英关注我们", ar: "تابعونا على لينكدإن", fr: "Suivez-nous sur LinkedIn", nl: "Volg ons op LinkedIn" } as Record<string, string>)[lang] ?? "Follow us on LinkedIn"} <ArrowRight className="w-4 h-4" />
-            </a>
           </div>
         </div>
       </section>

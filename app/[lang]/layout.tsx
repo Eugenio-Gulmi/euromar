@@ -3,6 +3,7 @@ import { getDictionary, isValidLang, type Lang } from "@/lib/i18n";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { ORG_JSONLD } from "@/lib/seo";
 
 export default async function LangLayout({
   children,
@@ -19,7 +20,8 @@ export default async function LangLayout({
   const dir = lang === "ar" ? "rtl" : "ltr";
 
   return (
-    <div dir={dir}>
+    <div lang={lang} dir={dir}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
       <Header lang={lang} nav={t.nav} />
       <main className="flex-1">{children}</main>
       <Footer lang={lang} t={t} />

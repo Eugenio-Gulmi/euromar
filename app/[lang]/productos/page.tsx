@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { Fish, Waves, Droplets, UtensilsCrossed, MapPin, Calendar, Anchor, Shell } from "lucide-react";
+import type { Metadata } from "next";
 import { getDictionary, isValidLang, type Lang } from "@/lib/i18n";
+import { alternatesFor } from "@/lib/seo";
 
 const CDN = "";
 const icons = [Fish, Waves, Droplets, UtensilsCrossed];
@@ -8,7 +10,7 @@ const categoryPhotos = [
   `${CDN}/images/fish-merluza.jpg`,
   `${CDN}/images/langostino.jpg`,
   `${CDN}/images/harina-pescado.jpg`,
-  `${CDN}/images/apanado-bastones.jpg`,
+  `${CDN}/images/productos-empanados-mar-02-bastones-merluza-1-960x640.jpg`,
 ];
 
 type LangKey = "es" | "en" | "zh";
@@ -50,7 +52,7 @@ const speciesGroups: {
         name: "Abadejo",
         nameEn: "Pink Cusk-eel",
         nameZh: "粉红穴鳗",
-        scientific: "Genypterus blacodes",
+        scientific: "Genipterus blacodes",
         desc: { es: "Carne blanca, textura firme, buen gusto.", en: "White flesh, firm texture, good taste.", zh: "白肉，质地紧实，口感好。" },
         zone: { es: "Sur de Argentina", en: "Southern Argentina", zh: "阿根廷南部" },
         season: "Ago–Dic / Aug–Dec",
@@ -72,7 +74,7 @@ const speciesGroups: {
         name: "Pescadilla",
         nameEn: "Striped Weakfish",
         nameZh: "条纹弱棘鱼",
-        scientific: "Cynoscion guatucupa",
+        scientific: "Cynoscion striatus",
         desc: { es: "Carne blanca, textura firme, buen sabor.", en: "White flesh, firm texture, good flavor.", zh: "白肉，质地紧实，口味好。" },
         zone: { es: "Costas de Buenos Aires", en: "Buenos Aires coast", zh: "布宜诺斯艾利斯沿海" },
         season: "Todo el año / Year-round",
@@ -94,7 +96,7 @@ const speciesGroups: {
         name: "Besugo",
         nameEn: "Red Porgy",
         nameZh: "红鲷",
-        scientific: "Pagrus pagrus",
+        scientific: "Pagrus sedicem",
         desc: { es: "Carne blanca, textura firme, buen gusto.", en: "White flesh, firm texture, good taste.", zh: "白肉，质地紧实，口感好。" },
         zone: { es: "Costa de Buenos Aires", en: "Buenos Aires coast", zh: "布宜诺斯艾利斯海岸" },
         season: "Oct–Dic / Oct–Dec",
@@ -107,7 +109,7 @@ const speciesGroups: {
         nameZh: "巴西鲬鱼",
         scientific: "Percophis brasiliensis",
         desc: { es: "Alargado, textura firme y sabor agradable.", en: "Elongated, firm texture, pleasant flavor.", zh: "细长，质地紧实，风味怡人。" },
-        zone: { es: "Costa bonaerense, Uruguay y sur de Brasil", en: "Buenos Aires coast, Uruguay & southern Brazil", zh: "布宜诺斯艾利斯沿岸、乌拉圭及巴西南部" },
+        zone: { es: "Norte de Argentina y Sur de Brasil", en: "Northern Argentina & Southern Brazil", zh: "阿根廷北部与巴西南部" },
         season: "Oct–Feb",
         method: { es: "Red de arrastre de fondo", en: "Bottom trawl", zh: "底拖网" },
         photo: `${CDN}/images/pez-palo.jpg`,
@@ -207,7 +209,7 @@ const speciesGroups: {
         name: "Salmón Atlántico",
         nameEn: "Atlantic Salmon",
         nameZh: "大西洋鲑鱼",
-        scientific: "Salmo salar",
+        scientific: "Salmo salar sebago",
         desc: { es: "Carne roja, textura firme, sabor abundante.", en: "Red flesh, firm texture, rich flavor.", zh: "红肉，质地紧实，风味浓郁。" },
         zone: { es: "Sur de Chile", en: "Southern Chile", zh: "智利南部" },
         season: "Todo el año / Year-round",
@@ -222,7 +224,7 @@ const speciesGroups: {
         desc: { es: "Carne roja, textura firme, buen gusto.", en: "Red flesh, firm texture, good taste.", zh: "红肉，质地紧实，口感好。" },
         zone: { es: "Costa de Ecuador", en: "Ecuadorian coast", zh: "厄瓜多尔沿海" },
         season: "Todo el año / Year-round",
-        method: { es: "Red de cerco / palangre", en: "Purse seine / longline", zh: "围网 / 延绳钓" },
+        method: { es: "Red de arrastre", en: "Trawl net", zh: "拖网捕捞" },
         photo: `${CDN}/images/atun.jpg`,
       },
       {
@@ -244,7 +246,7 @@ const speciesGroups: {
         desc: { es: "Textura firme, sabor suave y versátil.", en: "Firm texture, mild and versatile flavor.", zh: "质地紧实，味道清淡多变。" },
         zone: { es: "Centroamérica", en: "Central America", zh: "中美洲" },
         season: "Nov–Mar",
-        method: { es: "Palangre / línea", en: "Longline / handline", zh: "延绳钓 / 手钓" },
+        method: { es: "Red de arrastre de fondo", en: "Bottom trawl", zh: "底拖网" },
         photo: `${CDN}/images/mahi-mahi.jpg`,
       },
     ],
@@ -263,7 +265,7 @@ const speciesGroups: {
         zone: { es: "Procesado en Mar del Plata", en: "Processed in Mar del Plata", zh: "马德普拉塔加工" },
         season: "Todo el año / Year-round",
         method: { es: "Captura + procesado en planta", en: "Wild caught + plant processed", zh: "野生捕捞 + 工厂加工" },
-        photo: `${CDN}/images/apanado-bastones.jpg`,
+        photo: `${CDN}/images/productos-empanados-mar-02-bastones-merluza-1-960x640.jpg`,
       },
       {
         name: "Calamar Apanado",
@@ -274,7 +276,7 @@ const speciesGroups: {
         zone: { es: "Procesado en Mar del Plata", en: "Processed in Mar del Plata", zh: "马德普拉塔加工" },
         season: "Todo el año / Year-round",
         method: { es: "Captura + procesado en planta", en: "Wild caught + plant processed", zh: "野生捕捞 + 工厂加工" },
-        photo: `${CDN}/images/apanado-rabas.jpg`,
+        photo: `${CDN}/images/productos-empanados-mar-03-rabas-960x640.jpg`,
       },
       {
         name: "Filet Apanado",
@@ -285,7 +287,7 @@ const speciesGroups: {
         zone: { es: "Procesado en Mar del Plata", en: "Processed in Mar del Plata", zh: "马德普拉塔加工" },
         season: "Todo el año / Year-round",
         method: { es: "Captura + procesado en planta", en: "Wild caught + plant processed", zh: "野生捕捞 + 工厂加工" },
-        photo: `${CDN}/images/apanado-romana.jpg`,
+        photo: `${CDN}/images/productos-empanados-mar-06-filet-merluza-a-la-romana-960x640.jpg`,
       },
       {
         name: "Formitas de Merluza",
@@ -296,7 +298,7 @@ const speciesGroups: {
         zone: { es: "Procesado en Mar del Plata", en: "Processed in Mar del Plata", zh: "马德普拉塔加工" },
         season: "Todo el año / Year-round",
         method: { es: "Captura + procesado en planta", en: "Wild caught + plant processed", zh: "野生捕捞 + 工厂加工" },
-        photo: `${CDN}/images/apanado-formitas.jpg`,
+        photo: `${CDN}/images/productos-empanados-mar-05-formitas-de-merluza-960x640.jpg`,
       },
     ],
   },
@@ -341,6 +343,16 @@ const noteText: Record<SiteLang, string> = {
   ar: "* أشكال التغليف غير حصرية. يمكن تكييف كل منتج وفق احتياجات العميل من حيث العرض والحجم والشهادات.",
   pt: "* Os formatos de embalagem não são exclusivos. Todo produto pode ser adaptado às necessidades do cliente em termos de apresentação, tamanho e certificações.",
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isValidLang(lang)) return {};
+  return { alternates: alternatesFor(lang, "/productos") };
+}
 
 export default async function ProductosPage({
   params,
