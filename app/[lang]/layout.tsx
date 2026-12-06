@@ -4,6 +4,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { ORG_JSONLD } from "@/lib/seo";
+import AvisoCookies from "@/components/AvisoCookies";
+import { COOKIES } from "@/lib/textos-privacidad";
 
 export default async function LangLayout({
   children,
@@ -26,6 +28,7 @@ export default async function LangLayout({
       <main className="flex-1">{children}</main>
       <Footer lang={lang} t={t} />
       <WhatsAppButton label={t.whatsapp_label} />
+      <AvisoCookies lang={lang} t={COOKIES[lang as Lang]} />
     </div>
   );
 }

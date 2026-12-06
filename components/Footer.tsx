@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Fish, Phone, Mail } from "lucide-react";
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Lang } from "@/lib/i18n";
+import BotonCookies from "@/components/BotonCookies";
+import { COOKIES } from "@/lib/textos-privacidad";
 
 export default function Footer({
   lang,
@@ -75,8 +77,12 @@ export default function Footer({
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-4 text-center text-xs text-slate-600">
-        euromar.com.ar
+      <div className="border-t border-white/10 py-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-500">
+        <span>euromar.com.ar</span>
+        <Link href={`/${lang}/privacidad`} className="hover:text-white transition-colors">
+          {(COOKIES[lang as Lang] ?? COOKIES.es).privacidad}
+        </Link>
+        <BotonCookies texto={(COOKIES[lang as Lang] ?? COOKIES.es).ajustes} />
       </div>
     </footer>
   );

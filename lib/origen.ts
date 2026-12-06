@@ -30,6 +30,8 @@ export function origen() {
   return { primer: leer(K1), ultimo: leer(K2), pagina: location.pathname };
 }
 
+import { permitido } from "@/lib/consentimiento";
+
 type G = (...a: unknown[]) => void;
 /** gtag estándar; si el script de Analytics todavía no cargó, encola en dataLayer igual que él. */
 function gtag(): G {
@@ -60,6 +62,7 @@ function oaiq(): G {
     s.async = true;
     s.src = "https://bzrcdn.openai.com/sdk/oaiq.min.js";
     document.head.appendChild(s);
+    q("consent", permitido()); // en Europa no guarda nada hasta que aceptan
     q("init", { pixelId: OAIQ_PIXEL });
   }
   return w.oaiq;
@@ -69,9 +72,30 @@ const OAIQ: Record<string, unknown[]> = {
   whatsapp_click: ["custom", { type: "custom" }, { custom_event_name: "whatsapp_click" }],
 };
 
+/** Microsoft Clarity (grabaciones y mapas de calor) con consentimiento. */
+const CLARITY_ID = "znwv3kze3u";
+function clarity() {
+  const w = window as unknown as { clarity?: G & { q?: unknown[] } };
+  if (w.clarity) return;
+  const f = function () { (f.q = f.q || []).push(arguments); } as G & { q?: unknown[] }; // eslint-disable-line prefer-rest-params
+  w.clarity = f;
+  const v = permitido() ? "granted" : "denied";
+  f("consentv2", { ad_Storage: v, analytics_Storage: v });
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = `https://www.clarity.ms/tag/${CLARITY_ID}`;
+  document.head.appendChild(s);
+}
+
 export function configurarAds() {
   gtag()("config", ADS_ID);
   oaiq();
+  clarity();
+}
+
+/** Píxel propio (public/pixel.js define window.gbPixel). */
+export function gbPixel(evento: string, dato?: string) {
+  (window as unknown as { gbPixel?: (e: string, x?: string) => void }).gbPixel?.(evento, dato);
 }
 
 /** Evento de GA4 y, si corresponde, conversión de Google Ads y de ChatGPT Ads. */

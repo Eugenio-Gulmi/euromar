@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Send, CheckCircle, AlertCircle } from "lucide-react";
-import { origen, evento } from "@/lib/origen";
+import { origen, evento, gbPixel } from "@/lib/origen";
 
 const GFORM = "https://docs.google.com/forms/d/e/1FAIpQLSfU2rwS0KxiEBVa6AEqKbFHd7jla0n0Z6874cYsocp_CebyGQ/formResponse";
 
@@ -36,6 +36,7 @@ export default function ContactForm({ strings }: { strings: Strings }) {
       await fetch(GFORM, { method: "POST", mode: "no-cors", body: fd });
       setStatus("success");
       evento("generate_lead", { form: "contacto", pagina: location.pathname, fuente: o.ultimo?.fuente || "directo" });
+      gbPixel("form_submit");
       setForm({ name: "", email: "", message: "" });
     } catch {
       setStatus("error");

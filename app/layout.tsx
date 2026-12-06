@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import Script from "next/script";
+import { REGIONES_UE, K_COOKIES } from "@/lib/consentimiento";
 import "./globals.css";
 import Origen from "@/components/Origen";
 
+const GA4_ID = "G-GBT4HYZLZD";
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 
 export const metadata: Metadata = {
@@ -25,7 +27,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Origen />
         {children}
       </body>
-      <GoogleAnalytics gaId="G-GBT4HYZLZD" />
+      {/* Consent Mode v2: denegado en Europa (por IP, lo decide Google) hasta que acepten; la elección guardada se aplica antes de medir. */}
+      <Script id="consentimiento" strategy="beforeInteractive">{`
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+var g=["ad_storage","ad_user_data","ad_personalization","analytics_storage"],d={},a={};g.forEach(function(k){d[k]="denied";a[k]="granted";});
+gtag("consent","default",Object.assign({region:${JSON.stringify(REGIONES_UE)},wait_for_update:500},d));
+gtag("consent","default",a);
+try{var e=localStorage.getItem("${K_COOKIES}");if(e==="si")gtag("consent","update",a);if(e==="no")gtag("consent","update",d);}catch(x){}
+gtag("set","ads_data_redaction",true);gtag("set","url_passthrough",true);
+gtag("js",new Date());gtag("config","${GA4_ID}");`}</Script>
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} strategy="afterInteractive" />
+      {/* Píxel propio (app.gb-grp.com/pi): mide desde la entrada; sin permiso, sin identificadores. Generado por ~/dev/tools/medicion/hacer_pixel_solo.py */}
+      <Script src="/pixel.js" strategy="afterInteractive" />
     </html>
   );
 }
