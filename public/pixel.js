@@ -55,7 +55,7 @@
       var n = Date.now();
       return JSON.stringify({ t: tok, ev: lote.map(function (e) { var o = {}; for (var k in e) if (k !== "t") o[k] = e[k]; o.h = n - e.t; return o; }) });
     }
-    function reintentar() { ocupado = false; if (++fallos > 6) return; clearTimeout(timer); timer = setTimeout(enviar, Math.min(6e4, 1500 * Math.pow(2, fallos))); }
+    function reintentar() { ocupado = false; if (++fallos > 6) return; if (fallos === 2 && !w.gbPixelOk) { try { w.dispatchEvent(new Event("gb-pixel-ok")); } catch (e) {} } clearTimeout(timer); timer = setTimeout(enviar, Math.min(6e4, 1500 * Math.pow(2, fallos))); }
     function enviar() { // lotes de hasta 20; reintenta con espera creciente (3 s … 60 s) si falla la red, vence el token o hay límite
       if (ocupado || !cola.length) return; ocupado = true;
       conToken(function (ok) {
@@ -65,7 +65,9 @@
           .then(function (r) {
             if (r.status === 401) tok = null;
             if (r.status === 401 || r.status === 429 || r.status >= 500) return reintentar();
-            cola = cola.filter(function (e) { return lote.indexOf(e) < 0; }); guardar(); fallos = 0; ocupado = false; enviar();
+            cola = cola.filter(function (e) { return lote.indexOf(e) < 0; }); guardar(); fallos = 0; ocupado = false;
+            if (!w.gbPixelOk) { w.gbPixelOk = 1; try { w.dispatchEvent(new Event("gb-pixel-ok")); } catch (e2) {} } // la visita ya quedó registrada
+            enviar();
           }, reintentar);
       });
     }

@@ -11,7 +11,7 @@ const categoryPhotos = [
   `${CDN}/images/fish-merluza.jpg`,
   `${CDN}/images/langostino.jpg`,
   `${CDN}/images/harina-pescado.jpg`,
-  `${CDN}/images/productos-empanados-mar-02-bastones-merluza-1-960x640.jpg`,
+  `${CDN}/images/apanado-bastones.jpg`,
 ];
 
 type LangKey = "es" | "en" | "zh";
@@ -266,7 +266,7 @@ const speciesGroups: {
         zone: { es: "Procesado en Mar del Plata", en: "Processed in Mar del Plata", zh: "马德普拉塔加工" },
         season: "Todo el año / Year-round",
         method: { es: "Captura + procesado en planta", en: "Wild caught + plant processed", zh: "野生捕捞 + 工厂加工" },
-        photo: `${CDN}/images/productos-empanados-mar-02-bastones-merluza-1-960x640.jpg`,
+        photo: `${CDN}/images/apanado-bastones.jpg`,
       },
       {
         name: "Calamar Apanado",
@@ -277,7 +277,7 @@ const speciesGroups: {
         zone: { es: "Procesado en Mar del Plata", en: "Processed in Mar del Plata", zh: "马德普拉塔加工" },
         season: "Todo el año / Year-round",
         method: { es: "Captura + procesado en planta", en: "Wild caught + plant processed", zh: "野生捕捞 + 工厂加工" },
-        photo: `${CDN}/images/productos-empanados-mar-03-rabas-960x640.jpg`,
+        photo: `${CDN}/images/apanado-rabas.jpg`,
       },
       {
         name: "Filet Apanado",
@@ -288,7 +288,7 @@ const speciesGroups: {
         zone: { es: "Procesado en Mar del Plata", en: "Processed in Mar del Plata", zh: "马德普拉塔加工" },
         season: "Todo el año / Year-round",
         method: { es: "Captura + procesado en planta", en: "Wild caught + plant processed", zh: "野生捕捞 + 工厂加工" },
-        photo: `${CDN}/images/productos-empanados-mar-06-filet-merluza-a-la-romana-960x640.jpg`,
+        photo: `${CDN}/images/apanado-romana.jpg`,
       },
       {
         name: "Formitas de Merluza",
@@ -299,7 +299,7 @@ const speciesGroups: {
         zone: { es: "Procesado en Mar del Plata", en: "Processed in Mar del Plata", zh: "马德普拉塔加工" },
         season: "Todo el año / Year-round",
         method: { es: "Captura + procesado en planta", en: "Wild caught + plant processed", zh: "野生捕捞 + 工厂加工" },
-        photo: `${CDN}/images/productos-empanados-mar-05-formitas-de-merluza-960x640.jpg`,
+        photo: `${CDN}/images/apanado-formitas.jpg`,
       },
     ],
   },

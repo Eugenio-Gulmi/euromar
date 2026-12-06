@@ -6,6 +6,8 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { ORG_JSONLD } from "@/lib/seo";
 import AvisoCookies from "@/components/AvisoCookies";
 import { COOKIES } from "@/lib/textos-privacidad";
+import ConsultaPopup from "@/components/ConsultaPopup";
+import { CONSULTA } from "@/lib/textos-consulta";
 
 export default async function LangLayout({
   children,
@@ -29,6 +31,7 @@ export default async function LangLayout({
       <Footer lang={lang} t={t} />
       <WhatsAppButton label={t.whatsapp_label} />
       <AvisoCookies lang={lang} t={COOKIES[lang as Lang]} />
+      <ConsultaPopup lang={lang} t={CONSULTA[lang as Lang]} />
     </div>
   );
 }

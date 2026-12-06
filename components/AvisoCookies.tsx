@@ -9,11 +9,26 @@ export default function AvisoCookies({ lang, t }: { lang: string; t: TextosCooki
   const [ver, setVer] = useState(false);
 
   useEffect(() => {
-    // Un respiro antes de mostrarlo: primero se ve la página.
-    const id = window.setTimeout(() => { if (hayQuePreguntar()) setVer(true); }, 1200);
+    // Orden: primero el píxel propio registra la visita (anónima) y recién ahí sale el aviso,
+    // así la visita cuenta aunque la rechacen enseguida. Mínimo 1,2 s; si el píxel no responde, a los 3,5 s igual.
+    const w = window as unknown as { gbPixelOk?: number };
+    const inicio = Date.now();
+    let hecho = false;
+    let id = 0;
+    const mostrar = () => {
+      if (hecho) return;
+      hecho = true;
+      id = window.setTimeout(() => { if (hayQuePreguntar()) setVer(true); }, Math.max(0, 1200 - (Date.now() - inicio)));
+    };
+    if (w.gbPixelOk) mostrar();
+    window.addEventListener("gb-pixel-ok", mostrar);
+    const tope = window.setTimeout(mostrar, 3500);
     const abrir = () => setVer(true);
     window.addEventListener(EV_ABRIR, abrir);
-    return () => { window.clearTimeout(id); window.removeEventListener(EV_ABRIR, abrir); };
+    return () => {
+      window.clearTimeout(id); window.clearTimeout(tope);
+      window.removeEventListener("gb-pixel-ok", mostrar); window.removeEventListener(EV_ABRIR, abrir);
+    };
   }, []);
 
   if (!ver) return null;
@@ -22,6 +37,7 @@ export default function AvisoCookies({ lang, t }: { lang: string; t: TextosCooki
   return (
     <div
       role="dialog"
+      data-aviso-cookies
       aria-live="polite"
       aria-label={t.ajustes}
       className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-4 text-navy-900 shadow-2xl sm:bottom-5 sm:p-5"

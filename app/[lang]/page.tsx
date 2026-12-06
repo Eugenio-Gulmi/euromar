@@ -8,7 +8,7 @@ import { alternatesFor } from "@/lib/seo";
 const CDN = "";
 const productImages = [
   `${CDN}/images/fish-merluza.jpg`,
-  `${CDN}/images/langostinos.avif`,
+  `${CDN}/images/langostinos-inicio.jpg`,
   `${CDN}/images/harina-pescado.jpg`,
   `${CDN}/images/apanados-bastones.jpg`,
 ];
