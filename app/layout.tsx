@@ -25,6 +25,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html className={geist.variable}>
       <head>
         <link rel="preconnect" href="https://app.gb-grp.com" crossOrigin="anonymous" />
+        {/* Píxel propio (app.gb-grp.com/pi): script normal en el head, corre apenas baja (sin esperar a React) y registra la visita
+            antes del aviso de cookies; sin permiso, anónimo. Generado por ~/dev/tools/medicion/hacer_pixel_solo.py */}
+        <script src="/pixel.js" async />
       </head>
       <body className="min-h-screen flex flex-col antialiased">
         <Origen />
@@ -40,8 +43,6 @@ try{var e=localStorage.getItem("${K_COOKIES}");if(e==="si")gtag("consent","updat
 gtag("set","ads_data_redaction",true);gtag("set","url_passthrough",true);
 gtag("js",new Date());gtag("config","${GA4_ID}");`}</Script>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} strategy="afterInteractive" />
-      {/* Píxel propio (app.gb-grp.com/pi): mide desde la entrada; sin permiso, sin identificadores. Generado por ~/dev/tools/medicion/hacer_pixel_solo.py */}
-      <Script src="/pixel.js" strategy="beforeInteractive" />
     </html>
   );
 }
