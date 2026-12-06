@@ -4,7 +4,7 @@ const LANGS = ["es", "en", "zh", "fr", "nl", "ar", "pt", "it", "ru"];
 const DEFAULT_LANG = "es";
 
 export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl; // search = "?utm_…&gclid=…": se conserva en la redirección de idioma
 
   const firstSegment = pathname.split("/")[1];
   if (LANGS.includes(firstSegment)) {
@@ -14,7 +14,7 @@ export function proxy(request: NextRequest) {
   const cookieLang = request.cookies.get("lang")?.value;
   if (cookieLang && LANGS.includes(cookieLang)) {
     return NextResponse.redirect(
-      new URL(`/${cookieLang}${pathname === "/" ? "" : pathname}`, request.url)
+      new URL(`/${cookieLang}${pathname === "/" ? "" : pathname}${search}`, request.url)
     );
   }
 
@@ -23,7 +23,7 @@ export function proxy(request: NextRequest) {
   const detected = LANGS.includes(preferred) ? preferred : DEFAULT_LANG;
 
   return NextResponse.redirect(
-    new URL(`/${detected}${pathname === "/" ? "" : pathname}`, request.url)
+    new URL(`/${detected}${pathname === "/" ? "" : pathname}${search}`, request.url)
   );
 }
 

@@ -3,23 +3,49 @@ export type Toque = { fuente: string; campaña?: string; término?: string; gcli
 
 const K1 = "euromar_primer_toque", K2 = "euromar_ultimo_toque";
 
+// Con permiso de cookies (o fuera de Europa) el origen queda entre visitas (localStorage); sin permiso, solo en esta
+// pestaña (sessionStorage), así el contacto de esa visita igual lleva su campaña. Ver lib/consentimiento.ts.
+function almacen(): Storage | null {
+  try { return permitidoOrigen() ? localStorage : sessionStorage; } catch { return null; }
+}
 function leer(k: string): Toque | null {
-  try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; }
+  try { return JSON.parse(almacen()?.getItem(k) || sessionStorage.getItem(k) || "null"); } catch { return null; }
 }
 function guardar(k: string, t: Toque) {
-  try { localStorage.setItem(k, JSON.stringify(t)); } catch {}
+  try { almacen()?.setItem(k, JSON.stringify(t)); } catch {}
+}
+function permitidoOrigen(): boolean {
+  try {
+    const e = localStorage.getItem("euromar_cookies");
+    if (e) return e === "si";
+    const z = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    return !(z.startsWith("Europe/") || /^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)$/.test(z));
+  } catch { return false; }
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("gb-consent", (e) => { // aceptó: pasa a localStorage; rechazó: se borra lo guardado entre visitas
+    try {
+      const si = (e as CustomEvent).detail?.si;
+      for (const k of [K1, K2]) {
+        const v = sessionStorage.getItem(k) || localStorage.getItem(k);
+        if (si && v) { localStorage.setItem(k, v); sessionStorage.removeItem(k); }
+        if (!si) { if (v) sessionStorage.setItem(k, v); localStorage.removeItem(k); }
+      }
+    } catch {}
+  });
 }
 
 export function registrarVisita() {
   const u = new URL(location.href);
   const p = u.searchParams;
   const ref = document.referrer && !document.referrer.includes(location.hostname) ? document.referrer : "";
-  const gclid = p.get("gclid") || undefined;
-  const src = p.get("utm_source") || (gclid ? "google" : "");
-  let fuente = src ? `${src}/${p.get("utm_medium") || (gclid ? "cpc" : "")}` : "";
+  const gclid = p.get("gclid") || p.get("gbraid") || p.get("wbraid") || undefined; // gbraid/wbraid: clics de iPhone
+  const otroClic = p.get("msclkid") ? "bing" : p.get("fbclid") ? "facebook" : "";
+  const src = p.get("utm_source") || (gclid ? "google" : otroClic);
+  let fuente = src ? `${src}/${p.get("utm_medium") || (gclid || otroClic ? "cpc" : "")}` : "";
   if (!fuente && ref) fuente = `${new URL(ref).hostname}/referral`;
   const t: Toque = {
-    fuente: fuente || "directo", campaña: p.get("utm_campaign") || undefined, término: p.get("utm_term") || undefined,
+    fuente: fuente || "directo", campaña: p.get("utm_campaign") || p.get("gad_campaignid") || undefined, término: p.get("utm_term") || undefined,
     gclid, referrer: ref || undefined, landing: u.pathname, fecha: new Date().toISOString(),
   };
   if (!leer(K1)) guardar(K1, t);

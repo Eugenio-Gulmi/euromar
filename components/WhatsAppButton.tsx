@@ -1,7 +1,25 @@
+"use client";
+import { origen } from "@/lib/origen";
+
+const WA = "https://wa.me/5492235942314";
+
+/** Al tocar, el mensaje de WhatsApp sale ya escrito con una referencia corta del origen de la visita
+ *  (campaña o fuente), así cada chat queda atribuido igual que el formulario. */
+function conOrigen(e: React.MouseEvent<HTMLAnchorElement>) {
+  try {
+    const o = origen().ultimo || origen().primer;
+    const ref = o ? [o.campaña || o.fuente, o.landing].filter(Boolean).join(" · ") : "directo";
+    const es = (document.querySelector("[lang]")?.getAttribute("lang") || "es").startsWith("es");
+    const txt = (es ? "Hola Euromar, quiero hacer una consulta." : "Hello Euromar, I'd like to make an enquiry.") + ` (ref: ${ref.slice(0, 80)})`;
+    e.currentTarget.href = `${WA}?text=${encodeURIComponent(txt)}`;
+  } catch { /* sin origen: el enlace queda como está */ }
+}
+
 export default function WhatsAppButton({ label }: { label: string }) {
   return (
     <a
-      href="https://wa.me/5492235942314"
+      href={WA}
+      onClick={conOrigen}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
