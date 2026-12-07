@@ -15,6 +15,8 @@ const LANGS = [
   { code: "ar", label: "العربية",    flag: "🇦🇪" },
   { code: "zh", label: "中文",        flag: "🇨🇳" },
   { code: "ru", label: "Русский",    flag: "🇷🇺" },
+  { code: "pl", label: "Polski",     flag: "🇵🇱" },
+  { code: "ja", label: "日本語",      flag: "🇯🇵" },
 ];
 
 type Nav = {

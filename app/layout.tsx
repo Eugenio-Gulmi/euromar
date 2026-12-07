@@ -6,7 +6,7 @@ import "./globals.css";
 import Origen from "@/components/Origen";
 
 const GA4_ID = "G-GBT4HYZLZD";
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+const geist = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-geist-sans" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://euromar.com.ar"),

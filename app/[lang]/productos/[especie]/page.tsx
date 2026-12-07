@@ -11,15 +11,15 @@ export function generateStaticParams() {
 }
 
 const L = {
-  title: { es: "proveedor y exportador", en: "supplier and exporter", pt: "fornecedor e exportador" },
-  formats: { es: "Presentaciones", en: "Presentations", pt: "Apresentações" },
+  title: { es: "proveedor y exportador", en: "supplier and exporter", pt: "fornecedor e exportador", ja: "サプライヤーおよび輸出業者", pl: "dostawca i eksporter" },
+  formats: { es: "Presentaciones", en: "Presentations", pt: "Apresentações", ja: "加工形態", pl: "Postać produktu" },
   formatsNote: {
     es: "Se adapta a la especificación del cliente: calibre, empaque, glaseado y certificaciones.",
     en: "Adapted to the buyer's specification: size, packing, glazing and certifications.",
-    pt: "Adaptado à especificação do cliente: calibre, embalagem, glaciamento e certificações.",
+    pt: "Adaptado à especificação do cliente: calibre, embalagem, glaciamento e certificações.", ja: "サイズ、梱包、グレーズ、認証など、購入者の仕様に対応します。", pl: "Dostosowane do specyfikacji kupującego: rozmiar, pakowanie, glazurowanie i certyfikaty.",
   },
-  faq: { es: "Preguntas frecuentes", en: "Frequently asked questions", pt: "Perguntas frequentes" },
-  cta: { es: "Pedir cotización", en: "Request a quote", pt: "Pedir cotação" },
+  faq: { es: "Preguntas frecuentes", en: "Frequently asked questions", pt: "Perguntas frequentes", ja: "よくあるご質問", pl: "Często zadawane pytania" },
+  cta: { es: "Pedir cotización", en: "Request a quote", pt: "Pedir cotação", ja: "見積もりを依頼する", pl: "Poproś o wycenę" },
 };
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

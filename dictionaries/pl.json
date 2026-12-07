@@ -1,0 +1,136 @@
+{
+  "nav": {
+    "home": "Strona główna",
+    "products": "Produkty",
+    "services": "Usługi",
+    "about": "O nas",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "headline": "Międzynarodowy handel owocami morza",
+    "sub": "Od 1975 roku łączymy najlepsze argentyńskie owoce morza z rynkami na całym świecie.",
+    "cta_products": "Nasze produkty",
+    "cta_contact": "Skontaktuj się z nami",
+    "badge": "Mar del Plata, Argentyna · Od 1975"
+  },
+  "stats": {
+    "years": "lat doświadczenia",
+    "continents": "kontynentów",
+    "services": "usług",
+    "partners": "globalnych partnerów"
+  },
+  "products": {
+    "title": "Nasze produkty",
+    "subtitle": "Wybieramy najlepsze argentyńskie owoce morza na rynki międzynarodowe",
+    "cta": "Zobacz wszystkie produkty",
+    "items": [
+      {
+        "name": "Ryby",
+        "desc": "Morszczuk argentyński, korwina, kongiel i inne gatunki z południowego Atlantyku w różnych postaciach i rozmiarach.",
+        "detail": "Całe, filetowane, mrożone IQF lub luzem"
+      },
+      {
+        "name": "Skorupiaki i mięczaki",
+        "desc": "Krewetka argentyńska, małże, kałamarnica Illex i inne gatunki premium dla wymagających rynków.",
+        "detail": "Świeże, mrożone, surowe lub gotowane"
+      },
+      {
+        "name": "Mączka i olej rybny",
+        "desc": "Wysokobiałkowe produkty uboczne dla akwakultury i przemysłu paszowego.",
+        "detail": "Wysoka zawartość białka, niska wilgotność"
+      },
+      {
+        "name": "Produkty panierowane",
+        "desc": "Gotowe do obróbki termicznej panierowane owoce morza spełniające międzynarodowe standardy jakości.",
+        "detail": "Zamówienia niestandardowe i specyfikacje klienta"
+      }
+    ]
+  },
+  "services": {
+    "title": "Nasze usługi",
+    "subtitle": "Zarządzamy każdym etapem łańcucha eksportowego, aby mogli Państwo skupić się na rozwoju swojego biznesu",
+    "items": [
+      {
+        "name": "Rezerwacje frachtu morskiego",
+        "desc": "Zarządzanie i koordynacja przestrzeni ładunkowej z międzynarodowymi liniami żeglugowymi."
+      },
+      {
+        "name": "Obsługa celna",
+        "desc": "Kompleksowa obsługa eksportowej dokumentacji celnej."
+      },
+      {
+        "name": "Kontrola jakości",
+        "desc": "Inspekcja i certyfikacja produktów w zakładzie oraz podczas załadunku."
+      },
+      {
+        "name": "Sprzedaż",
+        "desc": "Pozycjonowanie i sprzedaż produktów na rynkach międzynarodowych."
+      },
+      {
+        "name": "Logistyka",
+        "desc": "Kompleksowa koordynacja transportu chłodniczego z zakładu do portu docelowego."
+      },
+      {
+        "name": "Wybór linii produkcyjnej",
+        "desc": "Identyfikacja najbardziej odpowiedniej linii produkcyjnej dla potrzeb każdego klienta."
+      },
+      {
+        "name": "Projektowanie opakowań",
+        "desc": "Tworzenie i dostosowywanie opakowań do wymagań rynku docelowego."
+      },
+      {
+        "name": "Badania rynkowe",
+        "desc": "Analiza trendów, cen i popytu na rynkach docelowych."
+      },
+      {
+        "name": "Magazynowanie w chłodniach",
+        "desc": "Zarządzanie rezerwacjami i logistyka magazynowania w chłodniach."
+      }
+    ]
+  },
+  "about": {
+    "title": "O nas",
+    "subtitle": "Ponad 45 lat łączenia argentyńskich owoców morza ze światem",
+    "body": "Jesteśmy firmą z ponad 45-letnim doświadczeniem w argentyńskim przemyśle rybnym, z siedzibą w Mar del Plata, głównym porcie rybackim kraju. Od 1975 roku zajmujemy się sprzedażą i eksportem ryb, skorupiaków oraz produktów ubocznych z owoców morza na rynki międzynarodowe.",
+    "body2": "Jesteśmy wyłącznym przedstawicielem Interocean Brokerage LLC na rynku Stanów Zjednoczonych, zarządzając zakupami z Argentyny, Chile, Urugwaju, Ekwadoru, Brazylii i Peru. Na rynku europejskim współpracujemy z Sudamgel S.A.R.L (Francja), a w zakresie sprzedaży w Brazylii z Ayamo Global Foods.",
+    "partners_title": "Partnerzy strategiczni",
+    "values_title": "Dlaczego warto nas wybrać",
+    "values": [
+      {
+        "title": "Doświadczenie",
+        "desc": "45 lat w argentyńskim przemyśle rybnym zapewnia nam unikalną wiedzę o sektorze."
+      },
+      {
+        "title": "Globalna sieć",
+        "desc": "Obecność w USA, Europie i Brazylii dzięki naszym strategicznym partnerom."
+      },
+      {
+        "title": "Jakość",
+        "desc": "Kontrola jakości na każdym etapie, od zakładu po port docelowy."
+      },
+      {
+        "title": "Kompleksowa obsługa",
+        "desc": "Zarządzamy całym łańcuchem: zakupem, logistyką, cłem, dokumentacją i dostawą."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Kontakt",
+    "subtitle": "Z siedzibą w Mar del Plata w Argentynie — głównym porcie rybackim kraju",
+    "form_name": "Imię i nazwisko",
+    "form_email": "E-mail",
+    "form_message": "Wiadomość",
+    "form_submit": "Wyślij wiadomość",
+    "form_sending": "Wysyłanie...",
+    "form_success": "Wiadomość wysłana! Wkrótce się z Państwem skontaktujemy.",
+    "form_error": "Błąd wysyłania. Prosimy spróbować ponownie.",
+    "direct_title": "Kontakt bezpośredni",
+    "location_title": "Lokalizacja",
+    "form_title": "Wyślij nam wiadomość"
+  },
+  "footer": {
+    "rights": "Wszelkie prawa zastrzeżone.",
+    "location": "Mar del Plata, Argentyna"
+  },
+  "whatsapp_label": "WhatsApp"
+}

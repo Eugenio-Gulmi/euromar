@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const LANGS = ["es", "en", "zh", "fr", "nl", "ar", "pt", "it", "ru"];
+const LANGS = ["es", "en", "zh", "fr", "nl", "ar", "pt", "it", "ru", "ja", "pl"];
 const DEFAULT_LANG = "es";
 
 export function proxy(request: NextRequest) {
