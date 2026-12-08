@@ -155,4 +155,6 @@ export const FICHAS: Ficha[] = [
 ];
 
 export const ficha = (slug: string) => FICHAS.find((f) => f.slug === slug);
-export const fichaLang = (lang: string): FichaLang => (lang === "es" || lang === "pt" || lang === "ja" || lang === "pl" ? lang : "en");
+/** Idiomas en los que las fichas tienen texto propio. En el resto se muestran en inglés. */
+export const FICHA_LANGS: readonly FichaLang[] = ["es", "en", "pt", "ja", "pl"];
+export const fichaLang = (lang: string): FichaLang => ((FICHA_LANGS as readonly string[]).includes(lang) ? (lang as FichaLang) : "en");

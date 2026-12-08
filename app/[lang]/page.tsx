@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Fish, Anchor, Globe, Shield } from "lucide-react";
 import type { Metadata } from "next";
 import { getDictionary, isValidLang, type Lang } from "@/lib/i18n";
-import { alternatesFor } from "@/lib/seo";
+import { describir, pageMeta, SITE_NAME } from "@/lib/seo";
 
 const CDN = "";
 const productImages = [
@@ -20,7 +20,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   if (!isValidLang(lang)) return {};
-  return { alternates: alternatesFor(lang, "") };
+  const t = await getDictionary(lang);
+  // Título y descripción con las frases ya traducidas de la portada (titular, bajada, categorías, sede).
+  return pageMeta({
+    lang,
+    path: "",
+    title: `${SITE_NAME} | ${t.hero.headline}`,
+    description: describir(lang, [t.hero.sub, t.products.items.map((p) => p.name), t.footer.location]),
+  });
 }
 
 export default async function HomePage({

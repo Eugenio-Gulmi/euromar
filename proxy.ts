@@ -22,9 +22,15 @@ export function proxy(request: NextRequest) {
   const preferred = acceptLang.split(",")[0].trim().slice(0, 2).toLowerCase();
   const detected = LANGS.includes(preferred) ? preferred : DEFAULT_LANG;
 
-  return NextResponse.redirect(
-    new URL(`/${detected}${pathname === "/" ? "" : pathname}${search}`, request.url)
+  // Idioma por defecto (lo que recibe Google, que no manda Accept-Language): redirección permanente (308),
+  // para que la URL sin idioma consolide en /es. Si el idioma sale del navegador, sigue temporal (307).
+  // Vary evita que un navegador reutilice la permanente cuando cambia el idioma o la cookie.
+  const res = NextResponse.redirect(
+    new URL(`/${detected}${pathname === "/" ? "" : pathname}${search}`, request.url),
+    detected === DEFAULT_LANG ? 308 : 307
   );
+  res.headers.set("Vary", "Accept-Language, Cookie");
+  return res;
 }
 
 export const config = {

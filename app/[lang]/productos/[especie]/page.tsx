@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { isValidLang, LANGS } from "@/lib/i18n";
-import { alternatesFor, SITE_URL } from "@/lib/seo";
-import { FICHAS, ficha, fichaLang } from "@/lib/especies";
+import { pageMeta, recortar, SITE_URL } from "@/lib/seo";
+import { FICHAS, FICHA_LANGS, ficha, fichaLang } from "@/lib/especies";
 
 type Params = Promise<{ lang: string; especie: string }>;
 
@@ -28,11 +28,17 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!isValidLang(lang) || !f) return {};
   const fl = fichaLang(lang);
   const name = f.name[fl].charAt(0).toUpperCase() + f.name[fl].slice(1);
-  return {
-    title: `${name} (${f.scientific}) ${L.title[fl]} | Euromar`,
-    description: f.intro[fl].slice(0, 155),
-    alternates: alternatesFor(lang, `/productos/${f.slug}`),
-  };
+  // Sin texto propio en este idioma (zh, fr, nl, ar, it, ru): la ficha se ve en inglés, así que el canonical
+  // apunta a /en y no se declara como traducción en el hreflang.
+  return pageMeta({
+    lang,
+    path: `/productos/${f.slug}`,
+    title: `${name}: ${L.title[fl]} | Euromar`,
+    description: recortar(f.intro[fl]),
+    image: { url: f.photo, width: 1264, height: 848, alt: `${name} — ${f.scientific}` },
+    langs: FICHA_LANGS,
+    canonicalLang: fl,
+  });
 }
 
 export default async function FichaPage({ params }: { params: Params }) {
@@ -65,7 +71,7 @@ export default async function FichaPage({ params }: { params: Params }) {
   ];
 
   return (
-    <div>
+    <div lang={fl} dir="ltr">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="relative bg-navy-900 text-white py-20 overflow-hidden">

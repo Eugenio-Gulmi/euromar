@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import { getDictionary, isValidLang, type Lang } from "@/lib/i18n";
-import { alternatesFor } from "@/lib/seo";
+import { describir, pageMeta, SITE_NAME } from "@/lib/seo";
 
 const serviceIcons = [
   Anchor,
@@ -33,7 +33,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   if (!isValidLang(lang)) return {};
-  return { alternates: alternatesFor(lang, "/servicios") };
+  const t = await getDictionary(lang);
+  return pageMeta({
+    lang,
+    path: "/servicios",
+    title: `${t.services.title} | ${SITE_NAME}`,
+    description: describir(lang, [t.services.subtitle, t.services.items.map((s) => s.name)]),
+  });
 }
 
 export default async function ServiciosPage({

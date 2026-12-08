@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { Phone, Mail, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import { getDictionary, isValidLang, type Lang } from "@/lib/i18n";
-import { alternatesFor } from "@/lib/seo";
+import { describir, pageMeta, SITE_NAME } from "@/lib/seo";
 import ContactForm from "@/components/ContactForm";
 
 const CDN = "";
@@ -42,7 +42,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   if (!isValidLang(lang)) return {};
-  return { alternates: alternatesFor(lang, "/contacto") };
+  const t = await getDictionary(lang);
+  return pageMeta({
+    lang,
+    path: "/contacto",
+    title: `${t.contact.title} | ${SITE_NAME}`,
+    description: describir(lang, [t.contact.subtitle, `${t.contact.direct_title}: +54 223 421-7777 · hpedeconi@euromar.com.ar`]),
+  });
 }
 
 export default async function ContactoPage({
