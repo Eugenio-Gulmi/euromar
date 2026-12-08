@@ -11,15 +11,15 @@ export function generateStaticParams() {
 }
 
 const L = {
-  title: { es: "proveedor y exportador", en: "supplier and exporter", pt: "fornecedor e exportador", ja: "サプライヤーおよび輸出業者", pl: "dostawca i eksporter" },
-  formats: { es: "Presentaciones", en: "Presentations", pt: "Apresentações", ja: "加工形態", pl: "Postać produktu" },
+  title: { es: "proveedor y exportador", en: "supplier and exporter", pt: "fornecedor e exportador", ja: "サプライヤーおよび輸出業者", pl: "dostawca i eksporter", zh: "供应商和出口商", fr: "fournisseur et exportateur", nl: "leverancier en exporteur", ar: "مورّد ومصدّر", it: "fornitore ed esportatore", ru: "поставщик и экспортёр" },
+  formats: { es: "Presentaciones", en: "Presentations", pt: "Apresentações", ja: "加工形態", pl: "Postać produktu", zh: "产品形态", fr: "Présentations", nl: "Presentaties", ar: "أشكال التجهيز", it: "Presentazioni", ru: "Виды продукции" },
   formatsNote: {
     es: "Se adapta a la especificación del cliente: calibre, empaque, glaseado y certificaciones.",
     en: "Adapted to the buyer's specification: size, packing, glazing and certifications.",
-    pt: "Adaptado à especificação do cliente: calibre, embalagem, glaciamento e certificações.", ja: "サイズ、梱包、グレーズ、認証など、購入者の仕様に対応します。", pl: "Dostosowane do specyfikacji kupującego: rozmiar, pakowanie, glazurowanie i certyfikaty.",
+    pt: "Adaptado à especificação do cliente: calibre, embalagem, glaciamento e certificações.", ja: "サイズ、梱包、グレーズ、認証など、購入者の仕様に対応します。", pl: "Dostosowane do specyfikacji kupującego: rozmiar, pakowanie, glazurowanie i certyfikaty.", zh: "可根据买方规格定制：规格、包装、镀冰衣和认证。", fr: "Adapté au cahier des charges de l'acheteur : calibre, emballage, glaçage et certifications.", nl: "Aangepast aan de specificatie van de koper: maat, verpakking, glazuur en certificeringen.", ar: "يُكيَّف حسب مواصفات المشتري: الحجم، التعبئة، التزجيج والشهادات.", it: "Adattato alla specifica dell'acquirente: calibro, imballaggio, glassatura e certificazioni.", ru: "Адаптируется под спецификацию покупателя: размер, упаковка, глазировка и сертификаты.",
   },
-  faq: { es: "Preguntas frecuentes", en: "Frequently asked questions", pt: "Perguntas frequentes", ja: "よくあるご質問", pl: "Często zadawane pytania" },
-  cta: { es: "Pedir cotización", en: "Request a quote", pt: "Pedir cotação", ja: "見積もりを依頼する", pl: "Poproś o wycenę" },
+  faq: { es: "Preguntas frecuentes", en: "Frequently asked questions", pt: "Perguntas frequentes", ja: "よくあるご質問", pl: "Często zadawane pytania", zh: "常见问题", fr: "Questions fréquentes", nl: "Veelgestelde vragen", ar: "الأسئلة الشائعة", it: "Domande frequenti", ru: "Часто задаваемые вопросы" },
+  cta: { es: "Pedir cotización", en: "Request a quote", pt: "Pedir cotação", ja: "見積もりを依頼する", pl: "Poproś o wycenę", zh: "获取报价", fr: "Demander un devis", nl: "Offerte aanvragen", ar: "اطلب عرض سعر", it: "Richiedi un preventivo", ru: "Запросить цену" },
 };
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
