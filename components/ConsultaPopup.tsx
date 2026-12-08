@@ -85,6 +85,10 @@ export default function ConsultaPopup({ lang, t }: { lang: string; t: TextosCons
       fd.append("entry.1275762920", f.email);
       fd.append("entry.1074231515",
         `[Popup cotización]\nEmpresa: ${f.empresa}\nPaís: ${f.pais || "-"}\nProducto: ${f.producto || "-"}\n\n${f.mensaje || "(sin mensaje)"}\n\n---\nOrigen (primer contacto): ${tq(o.primer)}\nOrigen (último contacto): ${tq(o.ultimo)}\nEnviado desde: ${o.pagina}`);
+      // Copia a la consola (CRM de Euromar): no frena el envío si falla.
+      fetch("https://app.gb-grp.com/pi/lead", { method: "POST", headers: { "Content-Type": "text/plain" }, keepalive: true,
+        body: JSON.stringify({ nombre: f.nombre, empresa: f.empresa, email: f.email, pais: f.pais,
+          mensaje: `${f.producto ? "Producto: " + f.producto + "\n" : ""}${f.mensaje || ""}`, origen: o }) }).catch(() => {});
       await fetch(GFORM, { method: "POST", mode: "no-cors", body: fd });
       setEstado("ok");
       poner(window.localStorage, K_ENVIADO);

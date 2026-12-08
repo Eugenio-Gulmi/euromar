@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Send, CheckCircle, AlertCircle } from "lucide-react";
 import { origen, evento, gbPixel } from "@/lib/origen";
 
+const LEAD = "https://app.gb-grp.com/pi/lead";
 const GFORM = "https://docs.google.com/forms/d/e/1FAIpQLSfU2rwS0KxiEBVa6AEqKbFHd7jla0n0Z6874cYsocp_CebyGQ/formResponse";
 
 type Strings = {
@@ -33,6 +34,9 @@ export default function ContactForm({ strings }: { strings: Strings }) {
       fd.append("entry.1275762920", form.email);
       fd.append("entry.1074231515",
         `${form.message}\n\n---\nOrigen (primer contacto): ${t(o.primer)}\nOrigen (último contacto): ${t(o.ultimo)}\nEnviado desde: ${o.pagina}`);
+      // Copia a la consola (CRM de Euromar): no frena el envío si falla.
+      fetch(LEAD, { method: "POST", headers: { "Content-Type": "text/plain" }, keepalive: true,
+        body: JSON.stringify({ nombre: form.name, email: form.email, mensaje: form.message, origen: o }) }).catch(() => {});
       await fetch(GFORM, { method: "POST", mode: "no-cors", body: fd });
       setStatus("success");
       evento("generate_lead", { form: "contacto", pagina: location.pathname, fuente: o.ultimo?.fuente || "directo" });
