@@ -73,7 +73,7 @@ export default async function ServiciosPage({
                   <div className="w-12 h-12 rounded-lg bg-navy-900 flex items-center justify-center mb-4">
                     <Icon className="w-6 h-6 text-gold-light" />
                   </div>
-                  <h3 className="font-bold text-navy-900 mb-2">{service.name}</h3>
+                  <h2 className="font-bold text-navy-900 mb-2">{service.name}</h2>
                   <p className="text-sm text-slate-500 leading-relaxed">{service.desc}</p>
                 </div>
               );

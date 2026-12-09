@@ -46,7 +46,7 @@ export async function generateMetadata({
   return pageMeta({
     lang,
     path: "/contacto",
-    title: `${t.contact.title} | ${SITE_NAME}`,
+    title: `${t.contact.title}: ${t.contact.form_title} | ${SITE_NAME}`,
     description: describir(lang, [t.contact.subtitle, `${t.contact.direct_title}: +54 223 421-7777 · hpedeconi@euromar.com.ar`]),
   });
 }
